@@ -1,0 +1,22 @@
+# Node / frontend
+node_modules
+dist
+dist-ssr
+*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.sw?
+
+# Env / secrets (none used now, but safe default)
+.env
+.env.*
+
