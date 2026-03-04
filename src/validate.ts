@@ -1,10 +1,16 @@
 import type { FlowSchemaV1 as FlowSchemaV1Type, ValidationIssue } from './types';
 import { FlowSchemaV1 as FlowSchemaV1Z } from './schema';
 
-function zodPathToString(path: Array<string | number>) {
+function zodPathToString(path: ReadonlyArray<PropertyKey>) {
   if (!path.length) return '(root)';
   return path
-    .map((p) => (typeof p === 'number' ? `[${p}]` : /^[a-zA-Z_]\w*$/.test(p) ? `.${p}` : `["${p}"]`))
+    .map((p) => {
+      if (typeof p === 'number') return `[${p}]`;
+      if (typeof p === 'string') return /^[a-zA-Z_]\w*$/.test(p) ? `.${p}` : `["${p}"]`;
+      // symbols or other property keys – stringify safely
+      const s = String(p);
+      return `["${s}"]`;
+    })
     .join('')
     .replace(/^\./, '');
 }
